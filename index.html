@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NSR Brick Enterprise - Complete Brick Business Management ERP System & Public Portal covering Products, Orders, Production, Kilns, Inventory, Fleet Transport, Payments & Invoices.">
+  <title>NSR Brick Enterprise | Brick Business Management & ERP System</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Top Live Price Ticker Bar -->
+  <div class="top-ticker-bar">
+    <div class="container ticker-content">
+      <div class="price-ticker">
+        <span class="ticker-item">🧱 <strong>Red Clay Brick:</strong> ₹8.00/pc <span class="badge-up">▲ ₹0.20</span></span>
+        <span class="ticker-item">🏭 <strong>Fly Ash Brick:</strong> ₹6.00/pc</span>
+        <span class="ticker-item">📦 <strong>Ready Stock:</strong> 85,000 Bricks</span>
+      </div>
+      <div>
+        <span>📞 Factory Helpline: <strong>+91 98765 43210</strong> | 📍 Nellore Highway, AP</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Navigation -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo" data-view="public-landing">
+        <div class="logo-icon">🧱</div>
+        <div class="logo-text">NSR <span>BRICK</span></div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" data-view="public-landing">Home</a></li>
+        <li><a href="#" class="nav-link" data-view="public-products">Products</a></li>
+        <li><a href="#" class="nav-link" data-view="customer-portal">Customer Portal</a></li>
+        <li><a href="#" class="nav-link" data-view="admin-dashboard">Admin ERP</a></li>
+        <li><a href="#" class="nav-link" data-view="public-gallery">Gallery</a></li>
+        <li><a href="#" class="nav-link" data-view="public-contact">Contact</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <!-- 1-Click Role Switcher -->
+        <div class="role-switcher-wrapper">
+          <span>Active Role:</span>
+          <select id="globalRoleSelector" class="role-select">
+            <option value="SUPER_ADMIN">👑 Super Admin</option>
+            <option value="ADMIN_MGR">🧑‍💼 Admin Manager</option>
+            <option value="PRODUCTION_MGR">🏭 Production Manager</option>
+            <option value="DELIVERY_MGR">🚚 Delivery Manager</option>
+            <option value="WORKER">👷 Factory Worker</option>
+            <option value="CUSTOMER">👤 Client / Customer</option>
+          </select>
+        </div>
+
+        <!-- Notification Bell -->
+        <button class="notif-bell-btn" onclick="document.getElementById('notifModal').classList.add('show')" title="Notifications">
+          🔔
+          <span class="notif-badge" id="notifBadge">3</span>
+        </button>
+
+        <button class="btn btn-whatsapp btn-sm" onclick="landingModule.sendWhatsAppInquiry()">
+          💬 WhatsApp
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: PUBLIC LANDING PAGE ==================== -->
+  <div id="view-public-landing" class="app-view-container active">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Quality Bricks for <span>Quality Construction</span></h1>
+          <p>NSR Brick Enterprise manufactures high-compressive strength red clay bricks, fly ash blocks, and structural materials with automated kiln firing and direct site delivery across Andhra Pradesh.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary btn-lg" onclick="app.switchView('customer-portal')">
+              🛒 Place Order Now
+            </button>
+            <button class="btn btn-outline btn-lg" style="color:white; border-color:white;" onclick="landingModule.openOrderModal('PROD-001')">
+              📑 Request Quote
+            </button>
+          </div>
+
+          <div class="hero-stats-row">
+            <div>
+              <div class="stat-number">1.2M+</div>
+              <div class="stat-label">Bricks Produced / Month</div>
+            </div>
+            <div>
+              <div class="stat-number">98.5%</div>
+              <div class="stat-label">On-Time Site Deliveries</div>
+            </div>
+            <div>
+              <div class="stat-number">850+</div>
+              <div class="stat-label">Satisfied Builders</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Freight & Cost Calculator Box -->
+        <div class="hero-calc-card">
+          <div class="calc-card-title">
+            <span>🧮</span> Direct Freight & Price Estimator
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Select Brick Product</label>
+            <select id="heroCalcProd" class="form-control">
+              <option value="PROD-001">Premium Red Clay Brick (₹8/pc)</option>
+              <option value="PROD-002">Fly Ash Building Brick (₹6/pc)</option>
+              <option value="PROD-003">Hollow Concrete Block (₹45/pc)</option>
+              <option value="PROD-004">Refractory Fire Clay Brick (₹24/pc)</option>
+            </select>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label">Quantity (Bricks)</label>
+              <input type="number" id="heroCalcQty" class="form-control" value="10000" step="1000" min="1000">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Distance (KM)</label>
+              <input type="number" id="heroCalcDist" class="form-control" value="25" min="1">
+            </div>
+          </div>
+
+          <div class="calc-result-box" id="heroCalcResult">
+            <!-- Dynamically computed -->
+          </div>
+
+          <button class="btn btn-accent" style="width:100%; margin-top:1rem;" onclick="landingModule.openOrderModal('PROD-001')">
+            🚀 Proceed to Book Order
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Products Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="section-subtitle">Our Product Lineup</div>
+          <h2 class="section-title">Tested & Certified Kiln Products</h2>
+        </div>
+        <div class="products-grid" id="publicProductsGrid">
+          <!-- Rendered via landing.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section" style="background:#fff;">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="section-subtitle">Why NSR Brick Enterprise?</div>
+          <h2 class="section-title">Superior Quality & Reliable Supply</h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🔥</div>
+            <h3>Kiln Fired Efficiency</h3>
+            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Automated chamber temperature regulation ensures optimal brick hardness and moisture control.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📐</div>
+            <h3>Exact Uniform Dimensions</h3>
+            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Sharp edges and uniform shapes reduce construction mortar consumption by up to 15%.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <h3>Own Transport Fleet</h3>
+            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Dedicated 10-wheeler and 6-wheeler vehicles ensure timely delivery directly to your building site.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🧾</div>
+            <h3>Transparent GST Billing</h3>
+            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Instant digital invoice generation, clear pricing breakdown, and zero hidden transport fees.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Factory Gallery -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="section-subtitle">Inside Our Facility</div>
+          <h2 class="section-title">Factory & Production Gallery</h2>
+        </div>
+        <div class="gallery-grid" id="publicGalleryGrid">
+          <!-- Rendered via landing.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" style="background:#fff;">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="section-subtitle">Client Feedback</div>
+          <h2 class="section-title">Trusted By Leading Builders</h2>
+        </div>
+        <div class="products-grid" id="reviewsContainer">
+          <!-- Rendered via landing.js -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== VIEW 2: CUSTOMER PORTAL ==================== -->
+  <div id="view-customer-portal" class="app-view-container">
+    <div class="container" style="padding-top:2.5rem; padding-bottom:4rem;">
+      <div class="data-card">
+        <div class="card-header-flex">
+          <div>
+            <h2>👤 Customer Ordering & Tracking Portal</h2>
+            <p style="font-size:0.9rem; color:#64748b;">Place bulk orders, track live dispatch status, and download invoices.</p>
+          </div>
+          <button class="btn btn-primary" onclick="landingModule.openOrderModal('PROD-001')">
+            ➕ New Brick Order
+          </button>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr; gap:2rem; margin-top:1.5rem;">
+          <div>
+            <h3>📦 My Active Orders</h3>
+            <div class="table-responsive" style="margin-top:1rem;">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Total (₹)</th>
+                    <th>Payment</th>
+                    <th>Status Timeline</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="customerOrdersTable">
+                  <tr>
+                    <td><strong>ORD-2026-001</strong></td>
+                    <td>Premium Red Clay Brick</td>
+                    <td>10,000 Pcs</td>
+                    <td>₹81,500</td>
+                    <td><span class="badge-status badge-pending">Partial</span></td>
+                    <td><span class="badge-status badge-production">Production</span></td>
+                    <td>
+                      <button class="btn btn-secondary btn-sm" onclick="paymentsModule.openInvoiceModal('ORD-2026-001')">
+                        🧾 Invoice
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 3: ADMIN ERP DASHBOARD & MODULES ==================== -->
+  <div id="view-admin-dashboard" class="app-view-container">
+    <div class="dashboard-layout">
+      <!-- Admin Sidebar Menu -->
+      <aside class="sidebar">
+        <div class="sidebar-title">NSR ERP Modules</div>
+        <ul class="sidebar-menu">
+          <li><a href="#" class="sidebar-link active" onclick="app.switchView('admin-dashboard')">📊 Executive Dashboard</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-orders')">📦 Order Management</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-production')">🏭 Production Batches</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-kiln')">🔥 Kiln Chambers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-inventory')">🪨 Inventory & Stock</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-transport')">🚚 Transport & Fleet</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-payments')">💰 Payments & Accounts</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-crm')">👥 Customer CRM</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-workers')">👷 Factory Workers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-reports')">📈 Business Reports</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main Admin Content Area -->
+      <main class="main-content">
+        <div class="card-header-flex" style="margin-bottom:1.5rem;">
+          <div>
+            <h2>📊 Executive Business Control Center</h2>
+            <p style="font-size:0.9rem; color:#64748b;">Realtime operational metrics for NSR Brick Enterprise.</p>
+          </div>
+        </div>
+
+        <!-- KPI Grid Container -->
+        <div class="stats-kpi-grid" id="adminKPIContainer">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Analytics Charts Container -->
+        <div id="adminChartsContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ADMIN SUB-VIEW: ORDERS -->
+  <div id="view-admin-orders" class="app-view-container">
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">NSR ERP Modules</div>
+        <ul class="sidebar-menu">
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-dashboard')">📊 Executive Dashboard</a></li>
+          <li><a href="#" class="sidebar-link active" onclick="app.switchView('admin-orders')">📦 Order Management</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-production')">🏭 Production Batches</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-kiln')">🔥 Kiln Chambers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-inventory')">🪨 Inventory & Stock</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-transport')">🚚 Transport & Fleet</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-payments')">💰 Payments & Accounts</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-crm')">👥 Customer CRM</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-workers')">👷 Factory Workers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-reports')">📈 Business Reports</a></li>
+        </ul>
+      </aside>
+      <main class="main-content">
+        <div class="data-card">
+          <div class="card-header-flex">
+            <h3>📦 Customer Orders & Dispatch Pipeline</h3>
+            <button class="btn btn-primary btn-sm" onclick="landingModule.openOrderModal('PROD-001')">➕ Create New Order</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Customer</th>
+                  <th>Product & Qty</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Delivery Logistics</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ADMIN SUB-VIEW: PRODUCTION -->
+  <div id="view-admin-production" class="app-view-container">
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">NSR ERP Modules</div>
+        <ul class="sidebar-menu">
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-dashboard')">📊 Executive Dashboard</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-orders')">📦 Order Management</a></li>
+          <li><a href="#" class="sidebar-link active" onclick="app.switchView('admin-production')">🏭 Production Batches</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-kiln')">🔥 Kiln Chambers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-inventory')">🪨 Inventory & Stock</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-transport')">🚚 Transport & Fleet</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-payments')">💰 Payments & Accounts</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-crm')">👥 Customer CRM</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-workers')">👷 Factory Workers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-reports')">📈 Business Reports</a></li>
+        </ul>
+      </aside>
+      <main class="main-content">
+        <div class="data-card">
+          <div class="card-header-flex">
+            <h3>🏭 Factory Production Batches & Yield Logs</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Batch Code</th>
+                  <th>Product</th>
+                  <th>Raw Materials Used</th>
+                  <th>Moulded</th>
+                  <th>Damaged</th>
+                  <th>Good Bricks</th>
+                  <th>Assigned Kiln</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="productionTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ADMIN SUB-VIEW: KILN -->
+  <div id="view-admin-kiln" class="app-view-container">
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">NSR ERP Modules</div>
+        <ul class="sidebar-menu">
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-dashboard')">📊 Executive Dashboard</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-orders')">📦 Order Management</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-production')">🏭 Production Batches</a></li>
+          <li><a href="#" class="sidebar-link active" onclick="app.switchView('admin-kiln')">🔥 Kiln Chambers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-inventory')">🪨 Inventory & Stock</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-transport')">🚚 Transport & Fleet</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-payments')">💰 Payments & Accounts</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-crm')">👥 Customer CRM</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-workers')">👷 Factory Workers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-reports')">📈 Business Reports</a></li>
+        </ul>
+      </aside>
+      <main class="main-content">
+        <div class="data-card">
+          <div class="card-header-flex">
+            <h3>🔥 Kiln Chamber Firing & Temperature Monitor</h3>
+          </div>
+          <div class="kiln-grid" id="kilnGridContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ADMIN SUB-VIEW: INVENTORY -->
+  <div id="view-admin-inventory" class="app-view-container">
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">NSR ERP Modules</div>
+        <ul class="sidebar-menu">
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-dashboard')">📊 Executive Dashboard</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-orders')">📦 Order Management</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-production')">🏭 Production Batches</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-kiln')">🔥 Kiln Chambers</a></li>
+          <li><a href="#" class="sidebar-link active" onclick="app.switchView('admin-inventory')">🪨 Inventory & Stock</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-transport')">🚚 Transport & Fleet</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-payments')">💰 Payments & Accounts</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-crm')">👥 Customer CRM</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-workers')">👷 Factory Workers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-reports')">📈 Business Reports</a></li>
+        </ul>
+      </aside>
+      <main class="main-content">
+        <div id="inventoryContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ADMIN SUB-VIEW: TRANSPORT -->
+  <div id="view-admin-transport" class="app-view-container">
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">NSR ERP Modules</div>
+        <ul class="sidebar-menu">
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-dashboard')">📊 Executive Dashboard</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-orders')">📦 Order Management</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-production')">🏭 Production Batches</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-kiln')">🔥 Kiln Chambers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-inventory')">🪨 Inventory & Stock</a></li>
+          <li><a href="#" class="sidebar-link active" onclick="app.switchView('admin-transport')">🚚 Transport & Fleet</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-payments')">💰 Payments & Accounts</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-crm')">👥 Customer CRM</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-workers')">👷 Factory Workers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-reports')">📈 Business Reports</a></li>
+        </ul>
+      </aside>
+      <main class="main-content">
+        <div class="data-card">
+          <div class="card-header-flex">
+            <h3>🚚 Vehicle Fleet & Driver Registry</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Vehicle Reg #</th>
+                  <th>Vehicle Type</th>
+                  <th>Driver Details</th>
+                  <th>Max Load Capacity</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="vehiclesTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ADMIN SUB-VIEW: PAYMENTS -->
+  <div id="view-admin-payments" class="app-view-container">
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">NSR ERP Modules</div>
+        <ul class="sidebar-menu">
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-dashboard')">📊 Executive Dashboard</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-orders')">📦 Order Management</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-production')">🏭 Production Batches</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-kiln')">🔥 Kiln Chambers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-inventory')">🪨 Inventory & Stock</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-transport')">🚚 Transport & Fleet</a></li>
+          <li><a href="#" class="sidebar-link active" onclick="app.switchView('admin-payments')">💰 Payments & Accounts</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-crm')">👥 Customer CRM</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-workers')">👷 Factory Workers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-reports')">📈 Business Reports</a></li>
+        </ul>
+      </aside>
+      <main class="main-content">
+        <div class="data-card">
+          <div class="card-header-flex">
+            <h3>💰 Payment Ledger & Tax Invoices</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Invoice #</th>
+                  <th>Customer Name</th>
+                  <th>Total Amount</th>
+                  <th>Paid Advance</th>
+                  <th>Remaining Due</th>
+                  <th>Payment Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="paymentsTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ADMIN SUB-VIEW: CRM -->
+  <div id="view-admin-crm" class="app-view-container">
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">NSR ERP Modules</div>
+        <ul class="sidebar-menu">
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-dashboard')">📊 Executive Dashboard</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-orders')">📦 Order Management</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-production')">🏭 Production Batches</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-kiln')">🔥 Kiln Chambers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-inventory')">🪨 Inventory & Stock</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-transport')">🚚 Transport & Fleet</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-payments')">💰 Payments & Accounts</a></li>
+          <li><a href="#" class="sidebar-link active" onclick="app.switchView('admin-crm')">👥 Customer CRM</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-workers')">👷 Factory Workers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-reports')">📈 Business Reports</a></li>
+        </ul>
+      </aside>
+      <main class="main-content">
+        <div class="data-card">
+          <div class="card-header-flex">
+            <h3>👥 Customer Directory & Credit Ledger</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Client ID</th>
+                  <th>Customer / Firm</th>
+                  <th>Category</th>
+                  <th>Contact Info</th>
+                  <th>Orders</th>
+                  <th>Total Billing</th>
+                  <th>Outstanding Due</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ADMIN SUB-VIEW: WORKERS -->
+  <div id="view-admin-workers" class="app-view-container">
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">NSR ERP Modules</div>
+        <ul class="sidebar-menu">
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-dashboard')">📊 Executive Dashboard</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-orders')">📦 Order Management</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-production')">🏭 Production Batches</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-kiln')">🔥 Kiln Chambers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-inventory')">🪨 Inventory & Stock</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-transport')">🚚 Transport & Fleet</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-payments')">💰 Payments & Accounts</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-crm')">👥 Customer CRM</a></li>
+          <li><a href="#" class="sidebar-link active" onclick="app.switchView('admin-workers')">👷 Factory Workers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-reports')">📈 Business Reports</a></li>
+        </ul>
+      </aside>
+      <main class="main-content">
+        <div class="data-card">
+          <div class="card-header-flex">
+            <h3>👷 Factory Staff Directory & Wage Tracker</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Worker ID</th>
+                  <th>Staff Name</th>
+                  <th>Factory Role</th>
+                  <th>Shift</th>
+                  <th>Daily Wage</th>
+                  <th>Monthly Attendance</th>
+                  <th>Assigned Station</th>
+                </tr>
+              </thead>
+              <tbody id="workersTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ADMIN SUB-VIEW: REPORTS -->
+  <div id="view-admin-reports" class="app-view-container">
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">NSR ERP Modules</div>
+        <ul class="sidebar-menu">
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-dashboard')">📊 Executive Dashboard</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-orders')">📦 Order Management</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-production')">🏭 Production Batches</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-kiln')">🔥 Kiln Chambers</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-inventory')">🪨 Inventory & Stock</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-transport')">🚚 Transport & Fleet</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-payments')">💰 Payments & Accounts</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-crm')">👥 Customer CRM</a></li>
+          <li><a href="#" class="sidebar-link" onclick="app.switchView('admin-workers')">👷 Factory Workers</a></li>
+          <li><a href="#" class="sidebar-link active" onclick="app.switchView('admin-reports')">📈 Business Reports</a></li>
+        </ul>
+      </aside>
+      <main class="main-content">
+        <div class="data-card">
+          <div style="display:flex; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="reportsModule.generateReport('SALES')">📊 Sales & Revenue Report</button>
+            <button class="btn btn-secondary" onclick="reportsModule.generateReport('PRODUCTION')">🏭 Production & Yield Report</button>
+            <button class="btn btn-accent" onclick="reportsModule.generateReport('FINANCIAL')">💰 Receivables & Dues Report</button>
+          </div>
+          <div id="reportDisplayContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- ORDER MODAL -->
+  <div id="orderModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🛒 Place Brick Order / Get Quotation</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="orderModalProductId">
+        <input type="hidden" id="orderModalUnitPrice">
+        
+        <div style="font-weight:700; color:var(--primary); font-size:1.1rem; margin-bottom:1rem;" id="orderModalProductName">
+          Red Clay Brick
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Client / Builder Name</label>
+          <input type="text" id="orderModalName" class="form-control" placeholder="Enter full name or firm name" value="Ravi Builders">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number (WhatsApp)</label>
+          <input type="text" id="orderModalPhone" class="form-control" placeholder="+91 98765 43210" value="+91 98765 43210">
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">Quantity (Bricks)</label>
+            <input type="number" id="orderModalQty" class="form-control" value="10000" step="1000" oninput="landingModule.updateModalOrderSummary()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Distance (KM)</label>
+            <input type="number" id="orderModalDist" class="form-control" value="25" oninput="landingModule.updateModalOrderSummary()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Delivery Location Address</label>
+          <input type="text" id="orderModalLoc" class="form-control" placeholder="Site address" value="Plot 42, Green Park, Nellore">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Requested Delivery Date</label>
+          <input type="date" id="orderModalDate" class="form-control" value="2026-08-18">
+        </div>
+
+        <div style="background:#f8fafc; padding:1rem; border-radius:var(--radius-md); border:1px solid var(--border-color); margin-top:1rem;" id="orderModalSummary">
+          <!-- Dynamic summary -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-whatsapp" onclick="landingModule.sendWhatsAppInquiry()">💬 Send via WhatsApp</button>
+        <button class="btn btn-primary" onclick="
+          const newOrder = orderModule.createNewOrderFromCustomer({
+            name: document.getElementById('orderModalName').value,
+            phone: document.getElementById('orderModalPhone').value,
+            productName: document.getElementById('orderModalProductName').textContent,
+            productId: document.getElementById('orderModalProductId').value,
+            quantity: parseInt(document.getElementById('orderModalQty').value),
+            unitPrice: parseFloat(document.getElementById('orderModalUnitPrice').value),
+            subtotal: parseInt(document.getElementById('orderModalQty').value) * parseFloat(document.getElementById('orderModalUnitPrice').value),
+            freight: landingModule.calculateFreight(parseInt(document.getElementById('orderModalQty').value), parseInt(document.getElementById('orderModalDist').value)),
+            advancePaid: Math.round((parseInt(document.getElementById('orderModalQty').value) * parseFloat(document.getElementById('orderModalUnitPrice').value)) * 0.3),
+            location: document.getElementById('orderModalLoc').value,
+            distance: parseInt(document.getElementById('orderModalDist').value),
+            deliveryDate: document.getElementById('orderModalDate').value
+          });
+          document.getElementById('orderModal').classList.remove('show');
+          app.switchView('admin-orders');
+        ">✅ Confirm Order Placement</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER STATUS MODAL -->
+  <div id="orderStatusModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚙️ Update Order Status & Transport</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="statusModalOrderId">
+        <p style="margin-bottom:1rem; font-size:0.95rem;">Current Status: <strong id="statusModalCurrentStatus">Production</strong></p>
+        
+        <div class="form-group">
+          <label class="form-label">New Status</label>
+          <select id="statusModalSelect" class="form-control">
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Production">Production</option>
+            <option value="Ready">Ready</option>
+            <option value="Dispatched">Dispatched</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Assign Transport Vehicle</label>
+          <select id="statusModalVehicleSelect" class="form-control">
+            <option value="AP-26-TA-8899">AP-26-TA-8899 (Heavy 10-Wheeler)</option>
+            <option value="AP-26-TB-1234">AP-26-TB-1234 (Eicher 6-Wheeler)</option>
+            <option value="AP-26-TC-9900">AP-26-TC-9900 (Heavy 10-Wheeler)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="orderModule.updateOrderStatus()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KILN CHAMBER MODAL -->
+  <div id="kilnChamberModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🔥 Manage Kiln Chamber</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="kilnModalId">
+        <h4 id="kilnModalChamberNo" style="color:var(--primary); margin-bottom:1rem;">Chamber 01</h4>
+
+        <div class="form-group">
+          <label class="form-label">Firing Status</label>
+          <select id="kilnModalStatus" class="form-control">
+            <option value="Firing">Firing 🔥</option>
+            <option value="Cooling">Cooling ❄️</option>
+            <option value="Ready">Ready ✅</option>
+            <option value="Loading">Loading 📦</option>
+            <option value="Empty">Empty ⚪</option>
+            <option value="Maintenance">Maintenance 🛠️</option>
+          </select>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">Temperature (°C)</label>
+            <input type="number" id="kilnModalTemp" class="form-control" value="850">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Loaded Bricks</label>
+            <input type="number" id="kilnModalLoaded" class="form-control" value="23500">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">Fuel Used (Tons)</label>
+            <input type="number" id="kilnModalFuel" class="form-control" value="2.5" step="0.1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assigned Operator</label>
+            <input type="text" id="kilnModalOperator" class="form-control" value="Ramesh Kumar">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="kilnModule.saveChamberData()">Update Chamber Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFILL STOCK MODAL -->
+  <div id="refillStockModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🪨 Refill Raw Material Stock</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Material Name</label>
+          <select id="refillMatSelect" class="form-control">
+            <option value="Raw Clay">Raw Clay (Tons)</option>
+            <option value="Coal / Fuel">Coal / Fuel (Tons)</option>
+            <option value="Fly Ash">Fly Ash (Tons)</option>
+            <option value="Sand">Sand (Tons)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Quantity to Add</label>
+          <input type="number" id="refillQtyInput" class="form-control" value="20">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="inventoryModule.submitRefill()">Update Inventory</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECORD PAYMENT MODAL -->
+  <div id="recordPaymentModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>💳 Record Payment Receipt</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="payModalOrderId">
+        <p style="margin-bottom:0.5rem;">Client: <strong id="payModalCustomer">Ravi Builders</strong></p>
+        <p style="margin-bottom:1rem; color:#ef4444; font-weight:700;">Remaining Balance Due: <span id="payModalDue">₹41,500</span></p>
+
+        <div class="form-group">
+          <label class="form-label">Amount Received (₹)</label>
+          <input type="number" id="payModalAmountInput" class="form-control" value="41500">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Payment Mode</label>
+          <select id="payModalModeSelect" class="form-control">
+            <option value="UPI / PhonePe">UPI / PhonePe</option>
+            <option value="Cash">Cash</option>
+            <option value="NEFT / Bank Transfer">NEFT / Bank Transfer</option>
+            <option value="Cheque">Cheque</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="paymentsModule.recordPayment()">Record Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE GST INVOICE MODAL -->
+  <div id="invoiceModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:850px;">
+      <div class="modal-header no-print">
+        <h3>🧾 Tax Invoice & Delivery Challan</h3>
+        <div>
+          <button class="btn btn-primary btn-sm" onclick="paymentsModule.printInvoice()">🖨️ Print / Download PDF</button>
+          <button class="btn-close-modal">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="printableInvoice">
+        <div class="invoice-paper" id="invoicePaperContent">
+          <!-- Dynamically filled by paymentsModule.openInvoiceModal -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION POPOVER MODAL -->
+  <div id="notifModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <h3>🔔 System Alerts & Activity Log</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          <div style="background:#f8fafc; padding:0.85rem; border-radius:var(--radius-sm); border-left:3px solid var(--primary);">
+            <strong style="font-size:0.9rem;">Order ORD-2026-001 Confirmed</strong>
+            <p style="font-size:0.8rem; color:#64748b;">10,000 Red Clay Bricks scheduled for kiln batch.</p>
+          </div>
+          <div style="background:#f8fafc; padding:0.85rem; border-radius:var(--radius-sm); border-left:3px solid #ef4444;">
+            <strong style="font-size:0.9rem;">Kiln Chamber 01 Firing Alert</strong>
+            <p style="font-size:0.8rem; color:#64748b;">Temp reached 850°C target by Ramesh.</p>
+          </div>
+          <div style="background:#f8fafc; padding:0.85rem; border-radius:var(--radius-sm); border-left:3px solid #10b981;">
+            <strong style="font-size:0.9rem;">Dispatch Notification</strong>
+            <p style="font-size:0.8rem; color:#64748b;">Vehicle AP-26-TB-1234 out for delivery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer"></div>
+
+  <!-- JS Modules -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/modules/dataStore.js"></script>
+  <script src="js/modules/notifications.js"></script>
+  <script src="js/modules/landing.js"></script>
+  <script src="js/modules/adminDashboard.js"></script>
+  <script src="js/modules/orders.js"></script>
+  <script src="js/modules/production.js"></script>
+  <script src="js/modules/kiln.js"></script>
+  <script src="js/modules/inventory.js"></script>
+  <script src="js/modules/transport.js"></script>
+  <script src="js/modules/payments.js"></script>
+  <script src="js/modules/crmWorkers.js"></script>
+  <script src="js/modules/reports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
