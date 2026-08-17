@@ -13,5 +13,8 @@
     "smart-kiln"
   ],
   "author": "NSR Brick Enterprise",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "firebase": "^12.17.1"
+  }
 }

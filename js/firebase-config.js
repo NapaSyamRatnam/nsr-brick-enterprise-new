@@ -20,6 +20,20 @@ window.NSR_CONFIG = {
   auth: null
 };
 
+// Initialize Firebase if window.firebase SDK is available
+try {
+  if (typeof firebase !== 'undefined' && firebase.initializeApp) {
+    window.NSR_CONFIG.firebaseApp = firebase.initializeApp(defaultFirebaseConfig);
+    if (firebase.firestore) window.NSR_CONFIG.db = firebase.firestore();
+    if (firebase.auth) window.NSR_CONFIG.auth = firebase.auth();
+    if (firebase.analytics) window.NSR_CONFIG.analytics = firebase.analytics();
+    window.NSR_CONFIG.isLiveFirebase = true;
+    console.log("🔥 Firebase SDK Initialized for Project: nsr-brick-enterprise");
+  }
+} catch (err) {
+  console.info("ℹ️ Running in LocalStore Fallback Mode:", err.message);
+}
+
 // Local Storage Fallback Engine for instant offline/demo testing
 class LocalStoreService {
   constructor() {
@@ -38,9 +52,7 @@ class LocalStoreService {
 
   setItem(key, data) {
     try {
-      localStorage.getItem // test check
       localStorage.setItem(this.storagePrefix + key, JSON.stringify(data));
-      // Trigger a custom event for local realtime listeners!
       window.dispatchEvent(new CustomEvent(`nsr_db_update_${key}`, { detail: data }));
       return true;
     } catch (e) {
@@ -50,11 +62,8 @@ class LocalStoreService {
   }
 
   onSnapshot(key, callback) {
-    // Return initial data
     const initial = this.getItem(key);
     callback(initial);
-
-    // Listen for local updates
     const handler = (e) => callback(e.detail);
     window.addEventListener(`nsr_db_update_${key}`, handler);
     return () => window.removeEventListener(`nsr_db_update_${key}`, handler);
