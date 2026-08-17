@@ -20,7 +20,7 @@
         <span class="ticker-item">📦 <strong>Ready Stock:</strong> 85,000 Bricks</span>
       </div>
       <div>
-        <span>📞 Factory Helpline: <strong>+91 98765 43210</strong> | 📍 Nellore Highway, AP</span>
+        <span>📞 Factory Helpline: <strong>+91 8919651683</strong> | 📍 Nellore Highway, AP</span>
       </div>
     </div>
   </div>
@@ -43,23 +43,14 @@
       </ul>
 
       <div class="header-actions">
-        <!-- 1-Click Role Switcher -->
-        <div class="role-switcher-wrapper">
-          <span>Active Role:</span>
-          <select id="globalRoleSelector" class="role-select">
-            <option value="SUPER_ADMIN">👑 Super Admin</option>
-            <option value="ADMIN_MGR">🧑‍💼 Admin Manager</option>
-            <option value="PRODUCTION_MGR">🏭 Production Manager</option>
-            <option value="DELIVERY_MGR">🚚 Delivery Manager</option>
-            <option value="WORKER">👷 Factory Worker</option>
-            <option value="CUSTOMER">👤 Client / Customer</option>
-          </select>
-        </div>
-
         <!-- Notification Bell -->
         <button class="notif-bell-btn" onclick="document.getElementById('notifModal').classList.add('show')" title="Notifications">
           🔔
           <span class="notif-badge" id="notifBadge">3</span>
+        </button>
+
+        <button class="btn btn-outline btn-sm" id="headerAuthBtn" onclick="app.handleHeaderAuthClick()">
+          🔐 Sign In / Register
         </button>
 
         <button class="btn btn-whatsapp btn-sm" onclick="landingModule.sendWhatsAppInquiry()">
@@ -71,46 +62,281 @@
 
   <!-- ==================== VIEW 1: PUBLIC LANDING PAGE ==================== -->
   <div id="view-public-landing" class="app-view-container active">
-    <!-- Hero Section -->
-    <section class="hero-section">
+    <!-- 1. HERO SECTION ("Built on Trust") -->
+    <section class="brand-hero">
+      <div class="container" style="max-width: 960px; text-align: center;">
+        <div class="hero-badge-pill">
+          <span>🏭 Kiln Direct Manufacturing</span>
+          <span>•</span>
+          <span>AP Certified Quality</span>
+        </div>
+        <h1 style="font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem; color: white; line-height: 1.15;">
+          Quality Bricks. <span style="color: var(--accent);">Honest Business.</span><br>Strong Foundations.
+        </h1>
+        <div class="hero-tagline-rotator" id="heroTaglineRotator">
+          🛡️ Built for Strength
+        </div>
+        <p style="font-size: 1.25rem; max-width: 760px; margin: 0 auto 2.5rem auto; color: #cbd5e1; line-height: 1.6;">
+          From carefully selected clay to your construction site, we focus on one promise — delivering bricks you can trust.
+        </p>
+        <div class="hero-buttons" style="justify-content: center; gap: 1.25rem; margin-bottom: 3.5rem;">
+          <button class="btn btn-primary btn-lg" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">
+            🧱 Explore Our Bricks
+          </button>
+          <button class="btn btn-accent btn-lg" onclick="landingModule.openOrderModal('PROD-001')">
+            📑 Get an Instant Quote
+          </button>
+          <button class="btn btn-outline btn-lg" style="color:white; border-color:white;" onclick="document.getElementById('orderTrackingSection').scrollIntoView({behavior:'smooth'})">
+            🔍 Track Order
+          </button>
+        </div>
+
+        <!-- Live Production & Delivery Stats -->
+        <div class="hero-stats-row" style="justify-content: center; gap: 3.5rem;">
+          <div>
+            <div class="stat-number">420K+</div>
+            <div class="stat-label">Production Capacity / Day</div>
+          </div>
+          <div>
+            <div class="stat-number">99.2%</div>
+            <div class="stat-label">Quality Consistency</div>
+          </div>
+          <div>
+            <div class="stat-number">10.5+ MPa</div>
+            <div class="stat-label">Compressive Strength</div>
+          </div>
+          <div>
+            <div class="stat-number">GPS Fleet</div>
+            <div class="stat-label">Direct Site Delivery</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OUR PROMISE — VALUES FIRST -->
+    <section class="section" style="background: var(--warm-bg);">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="brand-section-subtitle">What We Stand For</div>
+          <h2 class="brand-section-title">Our Promise — Values First</h2>
+          <p style="color:#64748b; max-width:650px; margin:0.5rem auto 0 auto;">We build long-term relationships, not just transactions. Here is how we ensure trust in every order.</p>
+        </div>
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">🛡️</div>
+            <h3 style="font-size:1.2rem; margin-bottom:0.5rem;">Trust</h3>
+            <p style="font-size:0.9rem; color:#64748b;">We build long-term relationships, not just single transactions.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🤝</div>
+            <h3 style="font-size:1.2rem; margin-bottom:0.5rem;">Honesty</h3>
+            <p style="font-size:0.9rem; color:#64748b;">Transparent pricing, genuine quality grading, and clear communication.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🧱</div>
+            <h3 style="font-size:1.2rem; margin-bottom:0.5rem;">Quality</h3>
+            <p style="font-size:0.9rem; color:#64748b;">Every brick is produced with high-temperature kiln firing & consistency.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">⏱️</div>
+            <h3 style="font-size:1.2rem; margin-bottom:0.5rem;">Reliability</h3>
+            <p style="font-size:0.9rem; color:#64748b;">We respect your construction timeline with scheduled fleet dispatch.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🌱</div>
+            <h3 style="font-size:1.2rem; margin-bottom:0.5rem;">Responsibility</h3>
+            <p style="font-size:0.9rem; color:#64748b;">Eco-efficient kiln burning and responsible natural clay sourcing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VISION & MISSION -->
+    <section class="section" style="background: white;">
+      <div class="container">
+        <div class="vision-mission-grid">
+          <div class="vm-card">
+            <span class="vm-badge vm-badge-vision">👁️ OUR VISION</span>
+            <h3 style="font-size:1.8rem; margin-bottom:1rem; color:var(--charcoal);">Trusted Brick Partner for Every Construction</h3>
+            <p style="color:#475569; font-size:1.05rem; line-height:1.6;">
+              To become the premier trusted brick manufacturing partner for builders, contractors, and real estate developers across South India by delivering dependable quality and creating lasting structural value.
+            </p>
+          </div>
+          <div class="vm-card">
+            <span class="vm-badge vm-badge-mission">🎯 OUR MISSION</span>
+            <h3 style="font-size:1.8rem; margin-bottom:1rem; color:var(--charcoal);">Honest Manufacturing & Direct Delivery</h3>
+            <p style="color:#475569; font-size:1.05rem; line-height:1.6;">
+              To manufacture consistent, high-compressive strength clay bricks, serve customers with absolute transparency, and continuously improve kiln technology, fleet transport, and site satisfaction.
+            </p>
+          </div>
+        </div>
+
+        <!-- Animated Journey Path Flow -->
+        <div class="journey-path-flow">
+          <div class="path-node"><span>🌱</span><span>Clay</span></div>
+          <span class="path-arrow">➔</span>
+          <div class="path-node"><span>⚙️</span><span>Craft</span></div>
+          <span class="path-arrow">➔</span>
+          <div class="path-node"><span>🔍</span><span>Quality</span></div>
+          <span class="path-arrow">➔</span>
+          <div class="path-node"><span>🤝</span><span>Trust</span></div>
+          <span class="path-arrow">➔</span>
+          <div class="path-node"><span>🏗️</span><span>Stronger Communities</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EVERY BRICK HAS A JOURNEY (8 STEPS SLIDER) -->
+    <section class="journey-timeline-wrapper">
+      <div class="container">
+        <div class="section-title-wrap" style="color:white;">
+          <div class="brand-section-subtitle" style="color:var(--accent);">Manufacturing Excellence</div>
+          <h2 class="brand-section-title" style="color:white;">Every Brick Has a Journey</h2>
+          <p style="color:#cbd5e1; max-width:600px; margin:0.5rem auto 0 auto;">From Earth → To Your Foundation. Click through the 8 stages of our production process.</p>
+        </div>
+
+        <!-- Step Selector Navigation -->
+        <div class="steps-nav-bar">
+          <button class="step-nav-btn active" data-step="1" onclick="landingModule.selectJourneyStep(1)">🌱 01. Clay Selection</button>
+          <button class="step-nav-btn" data-step="2" onclick="landingModule.selectJourneyStep(2)">⚙️ 02. Preparation</button>
+          <button class="step-nav-btn" data-step="3" onclick="landingModule.selectJourneyStep(3)">🧱 03. Moulding</button>
+          <button class="step-nav-btn" data-step="4" onclick="landingModule.selectJourneyStep(4)">☀️ 04. Drying</button>
+          <button class="step-nav-btn" data-step="5" onclick="landingModule.selectJourneyStep(5)">🔥 05. Firing</button>
+          <button class="step-nav-btn" data-step="6" onclick="landingModule.selectJourneyStep(6)">🔍 06. Quality Check</button>
+          <button class="step-nav-btn" data-step="7" onclick="landingModule.selectJourneyStep(7)">🚛 07. Fleet Loading</button>
+          <button class="step-nav-btn" data-step="8" onclick="landingModule.selectJourneyStep(8)">🏗️ 08. Construction Site</button>
+        </div>
+
+        <!-- Active Journey Step Preview Card -->
+        <div id="activeJourneyStepCard" class="step-active-card">
+          <div class="step-number-badge">
+            <span>🌱</span>
+            <span>01</span>
+          </div>
+          <div>
+            <div style="color:var(--accent); font-weight:800; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:0.25rem;">Raw Material Selection</div>
+            <h3 style="color:white; font-size:1.6rem; margin-bottom:0.75rem;">STEP 01 — Selected Clay 🌱</h3>
+            <p style="color:#cbd5e1; font-size:1rem; line-height:1.6; margin-bottom:1rem;">Carefully tested & selected high-grade alluvial red clay from riverbanks ensuring high plasticity and optimal mineral composition.</p>
+            <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(217, 119, 6, 0.2); border:1px solid rgba(217, 119, 6, 0.4); color:#fef08a; padding:6px 14px; border-radius:var(--radius-full); font-size:0.85rem; font-weight:700;">
+              ✨ Lab Tested for Soil Density & Mineral Content
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. QUALITY SECTION -->
+    <section class="section" style="background: var(--warm-bg);">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="brand-section-subtitle">Verified Benchmarks</div>
+          <h2 class="brand-section-title">Strength You Can See. Quality You Can Trust.</h2>
+        </div>
+
+        <div class="quality-stats-grid">
+          <div class="quality-stat-card">
+            <div class="q-stat-num">10.5+</div>
+            <div style="font-weight:700; font-size:1.1rem; color:var(--charcoal);">N/mm²</div>
+            <div style="font-size:0.85rem; color:#64748b; margin-top:4px;">Compressive Strength</div>
+          </div>
+          <div class="quality-stat-card">
+            <div class="q-stat-num">420K+</div>
+            <div style="font-weight:700; font-size:1.1rem; color:var(--charcoal);">Bricks / Day</div>
+            <div style="font-size:0.85rem; color:#64748b; margin-top:4px;">Kiln Capacity</div>
+          </div>
+          <div class="quality-stat-card">
+            <div class="q-stat-num">99.2%</div>
+            <div style="font-weight:700; font-size:1.1rem; color:var(--charcoal);">Consistency</div>
+            <div style="font-size:0.85rem; color:#64748b; margin-top:4px;">Zero Breakage Standard</div>
+          </div>
+          <div class="quality-stat-card">
+            <div class="q-stat-num">GPS</div>
+            <div style="font-weight:700; font-size:1.1rem; color:var(--charcoal);">Live Tracking</div>
+            <div style="font-size:0.85rem; color:#64748b; margin-top:4px;">Fleet Dispatch</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRODUCT SHOWCASE -->
+    <section class="section" style="background: white;" id="productsSection">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="brand-section-subtitle">Product Lineup</div>
+          <h2 class="brand-section-title">Choose the Right Brick for Your Project</h2>
+        </div>
+        <div class="products-grid" id="publicProductsGrid">
+          <!-- Rendered via landingModule -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. APPLICATIONS ("Where Your Bricks Become Strong Foundations") -->
+    <section class="section" style="background: var(--warm-bg);">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="brand-section-subtitle">Building Possibilities</div>
+          <h2 class="brand-section-title">Where Your Bricks Become Strong Foundations</h2>
+          <p style="color:#64748b; max-width:650px; margin:0.5rem auto 0 auto;">We don't just supply bricks. We help build the places where people live, work and grow.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.5rem; margin-top:2.5rem;">
+          <div style="background:white; padding:2rem 1.5rem; border-radius:var(--radius-lg); border:1px solid var(--border-color); text-align:center; box-shadow:var(--shadow-sm);">
+            <div style="font-size:3rem; margin-bottom:0.75rem;">🏠</div>
+            <h3 style="font-size:1.25rem; margin-bottom:0.5rem;">Homes & Villas</h3>
+            <p style="font-size:0.88rem; color:#64748b;">Thermally insulated red clay bricks for cooler, comfortable living spaces.</p>
+          </div>
+          <div style="background:white; padding:2rem 1.5rem; border-radius:var(--radius-lg); border:1px solid var(--border-color); text-align:center; box-shadow:var(--shadow-sm);">
+            <div style="font-size:3rem; margin-bottom:0.75rem;">🏢</div>
+            <h3 style="font-size:1.25rem; margin-bottom:0.5rem;">Commercial Buildings</h3>
+            <p style="font-size:0.88rem; color:#64748b;">High compressive strength blocks for multi-story load-bearing structures.</p>
+          </div>
+          <div style="background:white; padding:2rem 1.5rem; border-radius:var(--radius-lg); border:1px solid var(--border-color); text-align:center; box-shadow:var(--shadow-sm);">
+            <div style="font-size:3rem; margin-bottom:0.75rem;">🏗️</div>
+            <h3 style="font-size:1.25rem; margin-bottom:0.5rem;">Real Estate Projects</h3>
+            <p style="font-size:0.88rem; color:#64748b;">Bulk scheduled supply for residential layouts and apartment complexes.</p>
+          </div>
+          <div style="background:white; padding:2rem 1.5rem; border-radius:var(--radius-lg); border:1px solid var(--border-color); text-align:center; box-shadow:var(--shadow-sm);">
+            <div style="font-size:3rem; margin-bottom:0.75rem;">🏭</div>
+            <h3 style="font-size:1.25rem; margin-bottom:0.5rem;">Industrial Construction</h3>
+            <p style="font-size:0.88rem; color:#64748b;">Heavy-duty fly ash blocks and firebricks for factories and warehouses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TRUST THROUGH TRANSPARENCY (SMART FREIGHT CALCULATOR) -->
+    <section class="hero-section" style="padding: 5rem 0; background: linear-gradient(135deg, var(--charcoal), var(--clay-brown));">
       <div class="container hero-grid">
         <div class="hero-content">
-          <h1>Quality Bricks for <span>Quality Construction</span></h1>
-          <p>NSR Brick Enterprise manufactures high-compressive strength red clay bricks, fly ash blocks, and structural materials with automated kiln firing and direct site delivery across Andhra Pradesh.</p>
-          <div class="hero-buttons">
-            <button class="btn btn-primary btn-lg" onclick="app.switchView('customer-portal')">
-              🛒 Place Order Now
-            </button>
-            <button class="btn btn-outline btn-lg" style="color:white; border-color:white;" onclick="landingModule.openOrderModal('PROD-001')">
-              📑 Request Quote
-            </button>
-          </div>
+          <div style="color:var(--accent); font-weight:800; text-transform:uppercase; letter-spacing:1.5px; font-size:0.85rem; margin-bottom:0.5rem;">Direct Transparent Pricing</div>
+          <h1 style="color:white; font-size:2.5rem; margin-bottom:1rem;">No Guesswork. <br><span style="color:var(--accent);">No Hidden Surprises.</span></h1>
+          <p style="color:#cbd5e1; font-size:1.05rem; line-height:1.6; margin-bottom:2rem;">
+            Calculate exact brick cost, distance-based freight, and GST instantly. What you see is what you pay.
+          </p>
 
-          <div class="hero-stats-row">
-            <div>
-              <div class="stat-number">1.2M+</div>
-              <div class="stat-label">Bricks Produced / Month</div>
+          <div style="display:flex; flex-direction:column; gap:0.75rem; background:rgba(255,255,255,0.08); padding:1.25rem; border-radius:var(--radius-md); border:1px solid rgba(255,255,255,0.15);">
+            <div style="display:flex; justify-content:space-between; font-size:0.95rem; color:#cbd5e1;">
+              <span>Product Unit Price</span><strong>Fixed Kiln Rate</strong>
             </div>
-            <div>
-              <div class="stat-number">98.5%</div>
-              <div class="stat-label">On-Time Site Deliveries</div>
+            <div style="display:flex; justify-content:space-between; font-size:0.95rem; color:#cbd5e1;">
+              <span>Freight Rate</span><strong>₹120 / KM / 10K Load</strong>
             </div>
-            <div>
-              <div class="stat-number">850+</div>
-              <div class="stat-label">Satisfied Builders</div>
+            <div style="display:flex; justify-content:space-between; font-size:0.95rem; color:#cbd5e1;">
+              <span>GST Tax</span><strong>5% Standard</strong>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Freight & Cost Calculator Box -->
+        <!-- Interactive Calculator Card -->
         <div class="hero-calc-card">
           <div class="calc-card-title">
-            <span>🧮</span> Direct Freight & Price Estimator
+            <span>🧮</span> Smart Freight & Price Calculator
           </div>
 
           <div class="form-group">
             <label class="form-label">Select Brick Product</label>
-            <select id="heroCalcProd" class="form-control">
+            <select id="bottomCalcProd" class="form-control">
               <option value="PROD-001">Premium Red Clay Brick (₹8/pc)</option>
               <option value="PROD-002">Fly Ash Building Brick (₹6/pc)</option>
               <option value="PROD-003">Hollow Concrete Block (₹45/pc)</option>
@@ -121,96 +347,262 @@
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
             <div class="form-group">
               <label class="form-label">Quantity (Bricks)</label>
-              <input type="number" id="heroCalcQty" class="form-control" value="10000" step="1000" min="1000">
+              <input type="number" id="bottomCalcQty" class="form-control" value="10000" step="1000" min="1000">
             </div>
             <div class="form-group">
               <label class="form-label">Distance (KM)</label>
-              <input type="number" id="heroCalcDist" class="form-control" value="25" min="1">
+              <input type="number" id="bottomCalcDist" class="form-control" value="25" min="1">
             </div>
           </div>
 
-          <div class="calc-result-box" id="heroCalcResult">
-            <!-- Dynamically computed -->
+          <div class="calc-result-box" id="bottomCalcResult">
+            <!-- Dynamically calculated -->
           </div>
 
-          <button class="btn btn-accent" style="width:100%; margin-top:1rem;" onclick="landingModule.openOrderModal('PROD-001')">
-            🚀 Proceed to Book Order
-          </button>
+          <div style="display:flex; gap:0.75rem; margin-top:1rem;">
+            <button class="btn btn-primary" style="flex:1;" onclick="landingModule.submitBottomContactForm()">
+              🚀 Place Order
+            </button>
+            <button class="btn btn-accent" style="flex:1;" onclick="landingModule.sendSmartFreightWhatsAppQuote()">
+              💬 Get WhatsApp Quote
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Public Products Section -->
-    <section class="section">
+    <!-- 9. REAL-TIME ORDER JOURNEY (LIVE TRACKING WIDGET) -->
+    <section class="section" style="background: white;" id="orderTrackingSection">
       <div class="container">
         <div class="section-title-wrap">
-          <div class="section-subtitle">Our Product Lineup</div>
-          <h2 class="section-title">Tested & Certified Kiln Products</h2>
+          <div class="brand-section-subtitle">Live ERP Connection</div>
+          <h2 class="brand-section-title">Track Your Order Journey</h2>
+          <p style="color:#64748b; max-width:600px; margin:0.5rem auto 0 auto;">Enter your Order ID (e.g. <code>ORD-2026-001</code>) to see real-time kiln firing, quality checks & dispatch progress.</p>
         </div>
-        <div class="products-grid" id="publicProductsGrid">
-          <!-- Rendered via landing.js -->
+
+        <div style="max-width:650px; margin:0 auto; display:flex; gap:1rem;">
+          <input type="text" id="orderTrackingInput" class="form-control" placeholder="Enter Order ID (e.g. ORD-2026-001)" value="ORD-2026-001">
+          <button class="btn btn-primary" onclick="landingModule.trackOrderById()">🔍 Track Status</button>
+        </div>
+
+        <div id="liveOrderTrackingResult" class="order-tracking-card">
+          <!-- Default loaded status -->
+          <div style="text-align:center; padding:1.5rem; color:#64748b;">
+            Click <strong>"Track Status"</strong> above to inspect live order timeline node bar.
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Why Choose Us -->
-    <section class="section" style="background:#fff;">
+    <!-- 10. CUSTOMER STORIES & TESTIMONIALS -->
+    <section class="section" style="background: var(--warm-bg);">
       <div class="container">
         <div class="section-title-wrap">
-          <div class="section-subtitle">Why NSR Brick Enterprise?</div>
-          <h2 class="section-title">Superior Quality & Reliable Supply</h2>
+          <div class="brand-section-subtitle">Real Builders, Real Trust</div>
+          <h2 class="brand-section-title">Trusted by People Building Tomorrow</h2>
         </div>
+        <div class="reviews-grid" id="reviewsContainer">
+          <!-- Rendered via landingModule -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. THE HUMAN SIDE OF THE BUSINESS -->
+    <section class="section" style="background: white;">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="brand-section-subtitle">Authentic Craftsmanship</div>
+          <h2 class="brand-section-title">Behind Every Brick, There Are People</h2>
+          <p style="color:#64748b; max-width:700px; margin:0.5rem auto 0 auto;">
+            Our bricks are made by experienced artisans, kiln masters, and transport drivers who understand that quality is the result of care, experience and responsibility.
+          </p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1.5rem; margin-top:2.5rem; text-align:center;">
+          <div style="background:var(--warm-bg); padding:2rem 1rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+            <div style="font-size:2.5rem; margin-bottom:0.5rem;">👨‍🌾</div>
+            <h4 style="font-size:1.1rem; margin-bottom:0.25rem;">Clay Master</h4>
+            <p style="font-size:0.85rem; color:#64748b;">Selects and blends raw material for ideal density.</p>
+          </div>
+          <div style="background:var(--warm-bg); padding:2rem 1rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+            <div style="font-size:2.5rem; margin-bottom:0.5rem;">🔥</div>
+            <h4 style="font-size:1.1rem; margin-bottom:0.25rem;">Kiln Operator</h4>
+            <p style="font-size:0.85rem; color:#64748b;">Monitors 1050°C chamber temps day & night.</p>
+          </div>
+          <div style="background:var(--warm-bg); padding:2rem 1rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+            <div style="font-size:2.5rem; margin-bottom:0.5rem;">🔬</div>
+            <h4 style="font-size:1.1rem; margin-bottom:0.25rem;">Quality Inspector</h4>
+            <p style="font-size:0.85rem; color:#64748b;">Verifies strength and shape for zero defect delivery.</p>
+          </div>
+          <div style="background:var(--warm-bg); padding:2rem 1rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+            <div style="font-size:2.5rem; margin-bottom:0.5rem;">🚚</div>
+            <h4 style="font-size:1.1rem; margin-bottom:0.25rem;">Fleet Driver</h4>
+            <p style="font-size:0.85rem; color:#64748b;">Ensures safe, undamaged unloading directly on your site.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. WHY CUSTOMERS CHOOSE US -->
+    <section class="section" style="background: var(--warm-bg);">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="brand-section-subtitle">Core Differentiators</div>
+          <h2 class="brand-section-title">Why Customers Choose Us</h2>
+        </div>
+
         <div class="features-grid">
           <div class="feature-card">
-            <div class="feature-icon">🔥</div>
-            <h3>Kiln Fired Efficiency</h3>
-            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Automated chamber temperature regulation ensures optimal brick hardness and moisture control.</p>
+            <div class="feature-icon">🧱</div>
+            <h3>Consistent Quality</h3>
+            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Every batch is produced with strict strength & dimensional standards.</p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">📐</div>
-            <h3>Exact Uniform Dimensions</h3>
-            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Sharp edges and uniform shapes reduce construction mortar consumption by up to 15%.</p>
+            <div class="feature-icon">🤝</div>
+            <h3>Honest Communication</h3>
+            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Clear information from initial quotation to final site unloading.</p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">🚚</div>
-            <h3>Own Transport Fleet</h3>
-            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Dedicated 10-wheeler and 6-wheeler vehicles ensure timely delivery directly to your building site.</p>
+            <div class="feature-icon">💰</div>
+            <h3>Transparent Pricing</h3>
+            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Detailed breakdown of brick cost, freight charges, and GST with zero hidden fees.</p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">🧾</div>
-            <h3>Transparent GST Billing</h3>
-            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Instant digital invoice generation, clear pricing breakdown, and zero hidden transport fees.</p>
+            <div class="feature-icon">🚛</div>
+            <h3>Reliable Delivery</h3>
+            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Dedicated fleet coordination ensuring on-time delivery schedules.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📦</div>
+            <h3>Bulk Supply Capacity</h3>
+            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">Suitable for builders, contractors, and multi-acre real estate projects.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📞</div>
+            <h3>Responsive Support</h3>
+            <p style="font-size:0.9rem; color:#64748b; margin-top:0.5rem;">A real human expert is available on WhatsApp or helpline whenever you need help.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Factory Gallery -->
-    <section class="section">
-      <div class="container">
-        <div class="section-title-wrap">
-          <div class="section-subtitle">Inside Our Facility</div>
-          <h2 class="section-title">Factory & Production Gallery</h2>
-        </div>
-        <div class="gallery-grid" id="publicGalleryGrid">
-          <!-- Rendered via landing.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="section" style="background:#fff;">
-      <div class="container">
-        <div class="section-title-wrap">
-          <div class="section-subtitle">Client Feedback</div>
-          <h2 class="section-title">Trusted By Leading Builders</h2>
-        </div>
-        <div class="products-grid" id="reviewsContainer">
-          <!-- Rendered via landing.js -->
+    <!-- 13. STRONG CTA SECTION -->
+    <section class="section" style="background: linear-gradient(135deg, var(--charcoal), #78350f); color:white; text-align:center; padding:5rem 0;">
+      <div class="container" style="max-width:800px;">
+        <h2 style="font-size:2.8rem; font-weight:900; color:white; margin-bottom:1rem;">Let's Build Something Strong Together.</h2>
+        <p style="font-size:1.15rem; color:#cbd5e1; margin-bottom:2.5rem; line-height:1.6;">
+          Whether you're building a home, developing a real estate project or managing a commercial construction site, we are ready to supply bricks you can depend on.
+        </p>
+        <div style="display:flex; justify-content:center; gap:1.25rem; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-lg" onclick="landingModule.openOrderModal('PROD-001')">📑 Get a Quote</button>
+          <a href="https://wa.me/918919651683?text=Hello%20NSR%20Brick%20Enterprise,%20I%20want%20to%20talk%20to%20your%20team" target="_blank" class="btn btn-accent btn-lg">💬 Talk to Our Team</a>
+          <button class="btn btn-outline btn-lg" style="color:white; border-color:white;" onclick="document.getElementById('orderTrackingSection').scrollIntoView({behavior:'smooth'})">🔍 Track My Order</button>
         </div>
       </div>
     </section>
   </div>
+
+  <!-- ==================== VIEW: PUBLIC CONTACT PAGE ==================== -->
+  <div id="view-public-contact" class="app-view-container">
+    <div style="background:linear-gradient(135deg, var(--secondary-dark), var(--dark)); color:white; padding:3.5rem 0; text-align:center;">
+      <div class="container">
+        <div style="color:var(--accent); font-weight:800; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:0.5rem; font-size:0.85rem;">Get In Touch</div>
+        <h1 style="color:white; font-size:2.8rem; margin-bottom:0.75rem;">Contact & Factory Direct Support</h1>
+        <p style="color:#cbd5e1; font-size:1.1rem; max-width:650px; margin:0 auto;">Have inquiries about brick specifications, bulk pricing, or fleet transport schedules? Send us a message or request an instant quotation below.</p>
+      </div>
+    </div>
+    
+    <div class="container" style="padding:4rem 0;">
+      <div class="hero-grid" style="align-items:start;">
+        <div>
+          <h2 style="font-size:2rem; margin-bottom:1rem;">NSR Brick Enterprise Headquarters & Works</h2>
+          <p style="color:#64748b; margin-bottom:2rem; font-size:1.05rem;">We welcome site visits, builder consultations, and bulk commercial orders directly at our automated kiln site in Nellore district.</p>
+          
+          <div style="display:flex; flex-direction:column; gap:1.25rem; margin-bottom:2.5rem;">
+            <div style="display:flex; gap:1rem; align-items:start; background:white; padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--border-color); box-shadow:var(--shadow-sm);">
+              <div style="font-size:1.8rem; background:rgba(200, 75, 49, 0.1); width:50px; height:50px; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; color:var(--primary);">📍</div>
+              <div>
+                <h4 style="font-size:1.1rem; margin-bottom:0.25rem;">Factory Address</h4>
+                <p style="color:#64748b; font-size:0.95rem;">NSR Brick Enterprise Works, NH-16 Highway Road, Kovur Mandal, Nellore, AP - 524137</p>
+              </div>
+            </div>
+            
+            <div style="display:flex; gap:1rem; align-items:start; background:white; padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--border-color); box-shadow:var(--shadow-sm);">
+              <div style="font-size:1.8rem; background:rgba(45, 64, 89, 0.1); width:50px; height:50px; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; color:var(--secondary);">📞</div>
+              <div>
+                <h4 style="font-size:1.1rem; margin-bottom:0.25rem;">Direct Phone & WhatsApp</h4>
+                <p style="color:#64748b; font-size:0.95rem;">Helpline: +91 98765 43210 | Sales Mgr: +91 98765 43211</p>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:1rem; align-items:start; background:white; padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--border-color); box-shadow:var(--shadow-sm);">
+              <div style="font-size:1.8rem; background:rgba(217, 173, 38, 0.1); width:50px; height:50px; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; color:var(--accent-dark);">✉️</div>
+              <div>
+                <h4 style="font-size:1.1rem; margin-bottom:0.25rem;">Email & Quotations</h4>
+                <p style="color:#64748b; font-size:0.95rem;">sales@nsrbrick.com | orders@nsrbrick.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Page Estimator Form -->
+        <div class="data-card" style="background:var(--secondary-dark); color:white;">
+          <h3 style="color:white; font-size:1.4rem; margin-bottom:0.5rem; display:flex; align-items:center; gap:0.5rem;">
+            <span>🧮</span> Direct Freight & Price Estimator
+          </h3>
+          <p style="color:#94a3b8; font-size:0.9rem; margin-bottom:1.5rem;">Fill in your site details to calculate instant freight & order total.</p>
+          
+          <form onsubmit="event.preventDefault(); landingModule.submitBottomContactForm();">
+            <div class="form-group">
+              <label class="form-label">Select Brick Product</label>
+              <select id="contactPageProd" class="form-control" style="background:white;">
+                <option value="PROD-001">Premium Red Clay Brick (₹8/pc)</option>
+                <option value="PROD-002">Fly Ash Building Brick (₹6/pc)</option>
+                <option value="PROD-003">Hollow Concrete Block (₹45/pc)</option>
+                <option value="PROD-004">Refractory Fire Clay Brick (₹24/pc)</option>
+              </select>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+              <div class="form-group">
+                <label class="form-label">Quantity (Bricks)</label>
+                <input type="number" id="contactPageQty" class="form-control" value="10000" step="1000" min="1000" required style="background:white;">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Distance (KM)</label>
+                <input type="number" id="contactPageDist" class="form-control" value="25" min="1" required style="background:white;">
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+              <div class="form-group">
+                <label class="form-label">Your Name</label>
+                <input type="text" class="form-control" placeholder="Ravi Builders" value="Ravi Builders" required style="background:white;">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="text" class="form-control" placeholder="+91 98765 43210" value="+91 98765 43210" required style="background:white;">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Delivery Location</label>
+              <input type="text" class="form-control" placeholder="Site Address, Nellore" value="Plot 42, Green Park, Nellore" required style="background:white;">
+            </div>
+
+            <div class="calc-result-box" id="contactPageCalcResult">
+              <!-- Dynamically updated -->
+            </div>
+
+            <button type="submit" class="btn btn-accent" style="width:100%; margin-top:1.25rem;">
+              🚀 Proceed to Book Order
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <!-- ==================== VIEW 2: CUSTOMER PORTAL ==================== -->
   <div id="view-customer-portal" class="app-view-container">
@@ -941,6 +1333,119 @@
             <p style="font-size:0.8rem; color:#64748b;">Vehicle AP-26-TB-1234 out for delivery.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Site Footer -->
+  <footer style="background:var(--dark); color:#94a3b8; padding:3.5rem 0 2rem 0; border-top:1px solid rgba(255,255,255,0.1);">
+    <div class="container">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:2.5rem; margin-bottom:2.5rem;">
+        <div>
+          <a href="#" class="brand-logo" data-view="public-landing" style="margin-bottom:1rem; display:inline-flex;">
+            <div class="logo-icon">🧱</div>
+            <div class="logo-text" style="color:white;">NSR <span style="color:var(--primary);">BRICK</span></div>
+          </a>
+          <p style="font-size:0.875rem; line-height:1.6; margin-top:0.75rem;">Premium red clay bricks, fly ash blocks, and heavy structural materials with automated kiln firing and direct site transport.</p>
+        </div>
+        <div>
+          <h4 style="color:white; font-size:1.05rem; margin-bottom:1rem;">Quick Navigation</h4>
+          <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.6rem; font-size:0.9rem;">
+            <li><a href="#" data-view="public-landing" style="color:#94a3b8;">Home</a></li>
+            <li><a href="#" data-view="public-products" style="color:#94a3b8;">Products & Pricing</a></li>
+            <li><a href="#" data-view="customer-portal" style="color:#94a3b8;">Customer Portal</a></li>
+            <li><a href="#" data-view="admin-dashboard" style="color:#94a3b8;">Admin ERP System</a></li>
+            <li><a href="#" data-view="public-contact" style="color:#94a3b8;">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color:white; font-size:1.05rem; margin-bottom:1rem;">Kiln & Factory Location</h4>
+          <p style="font-size:0.875rem; line-height:1.6;">
+            📍 NSR Brick Enterprise Works,<br>
+            NH-16 Highway Road, Kovur Mandal,<br>
+            Nellore District, Andhra Pradesh - 524137
+          </p>
+        </div>
+        <div>
+          <h4 style="color:white; font-size:1.05rem; margin-bottom:1rem;">Factory Working Hours</h4>
+          <p style="font-size:0.875rem; line-height:1.6;">
+            ⏰ <strong>Mon - Sat:</strong> 7:00 AM - 7:00 PM<br>
+            🔥 <strong>Kiln Firing:</strong> 24/7 Continuous Automated<br>
+            🚚 <strong>Site Dispatches:</strong> 6:00 AM - 9:00 PM
+          </p>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; font-size:0.85rem;">
+        <div>© 2026 NSR Brick Enterprise. All Rights Reserved.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <span>ISO 9001:2015 Certified Manufacturing</span>
+          <span>GSTIN: 37AAAAA0000A1Z5</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Action Button -->
+  <a href="https://wa.me/918919651683?text=Hello%20NSR%20Brick%20Enterprise,%20I%20would%20like%20to%20inquire%20about%20brick%20pricing" target="_blank" class="floating-whatsapp-btn" title="Chat on WhatsApp">
+    <span class="whatsapp-icon">💬</span>
+    <span class="whatsapp-text">Chat on WhatsApp</span>
+  </a>
+
+  <!-- SIGN IN / SIGN UP AUTH MODAL -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="authModalTitle">🔐 Sign In to NSR Brick</h3>
+        <button class="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; border-bottom:2px solid var(--border-color); margin-bottom:1.5rem;">
+          <button id="tabSignInBtn" class="btn btn-sm" style="flex:1; border-radius:0; border-bottom:3px solid var(--primary); font-weight:700;" onclick="app.switchAuthTab('signin')">Sign In</button>
+          <button id="tabSignUpBtn" class="btn btn-sm" style="flex:1; border-radius:0; color:#64748b;" onclick="app.switchAuthTab('signup')">Sign Up / Register</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="signInForm" onsubmit="event.preventDefault(); app.handleSignIn();">
+          <div class="form-group">
+            <label class="form-label" style="color:var(--dark);">Email or Username</label>
+            <input type="text" id="authEmail" class="form-control" placeholder="Enter email or username" value="syamratnam123@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:var(--dark);">Password</label>
+            <input type="password" id="authPassword" class="form-control" placeholder="Enter password" value="Syam@1417" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">🚀 Sign In</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signUpForm" style="display:none;" onsubmit="event.preventDefault(); app.handleSignUp();">
+          <div class="form-group">
+            <label class="form-label" style="color:var(--dark);">Full Name / Firm Name</label>
+            <input type="text" id="regName" class="form-control" placeholder="Ravi Builders" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:var(--dark);">Mobile Number (WhatsApp)</label>
+            <input type="text" id="regPhone" class="form-control" placeholder="+91 8919651683" value="+91 8919651683" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:var(--dark);">Email Address</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="builder@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:var(--dark);">Create Password</label>
+            <input type="password" id="regPassword" class="form-control" placeholder="Min 6 characters" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:var(--dark);">Account Category</label>
+            <select id="regCategory" class="form-control">
+              <option value="Individual">Individual Builder</option>
+              <option value="Builder">Building Contractor</option>
+              <option value="Real Estate">Real Estate Firm</option>
+              <option value="Hardware Shop">Hardware & Material Shop</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">✅ Register Account</button>
+        </form>
       </div>
     </div>
   </div>

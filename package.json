@@ -1,0 +1,17 @@
+{
+  "name": "nsr-brick-enterprise",
+  "version": "1.0.0",
+  "description": "NSR Brick Enterprise - Smart Kiln & Enterprise ERP System",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 8080 -c-1",
+    "start": "npx http-server -p 8080 -c-1"
+  },
+  "keywords": [
+    "nsr-brick",
+    "erp",
+    "smart-kiln"
+  ],
+  "author": "NSR Brick Enterprise",
+  "license": "ISC"
+}

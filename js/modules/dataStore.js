@@ -219,14 +219,22 @@ const SEED_DATA = {
     { id: "REV-01", author: "Ravi Builders", rating: 5, comment: "Top quality red clay bricks with zero breakage during transport. Delivered on schedule to our site.", project: "Green Park Commercial Complex", date: "2026-08-01" },
     { id: "REV-02", author: "Kumar Constructions", rating: 5, comment: "Fly ash bricks were perfectly uniform in size. Saved us 15% on mortar cost!", project: "Residential Villa Project", date: "2026-07-28" },
     { id: "REV-03", author: "Sri Lakshmi Hardware", rating: 4.8, comment: "Best bulk price in Nellore region. Customer support is very prompt on WhatsApp.", project: "Dealer Supply", date: "2026-07-20" }
-  ]
+  ],
+
+  adminUser: {
+    username: "syamratnam123@gmail.com",
+    email: "syamratnam123@gmail.com",
+    password: "Syam@1417",
+    name: "Syam Ratnam",
+    role: "SUPER_ADMIN"
+  }
 };
 
 // Seed LocalStore if empty
 function initializeSeedData() {
   Object.keys(SEED_DATA).forEach(key => {
     const existing = window.localStore.getItem(key);
-    if (!existing || (Array.isArray(existing) && existing.length === 0)) {
+    if (!existing || (Array.isArray(existing) && existing.length === 0) || key === 'adminUser') {
       window.localStore.setItem(key, SEED_DATA[key]);
     }
   });
