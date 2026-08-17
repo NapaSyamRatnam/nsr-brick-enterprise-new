@@ -1,0 +1,149 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==================== HELPER AUTHORIZATION FUNCTIONS ==================== //
+
+    // Checks if the request is from an authenticated user
+    function isAuthenticated() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    // Fetches the user document to verify trusted role stored in DB
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // Returns user's trusted role (defaults to token claim or user doc role)
+    function getUserRole() {
+      return isAuthenticated() && request.auth.token.role != null
+        ? request.auth.token.role
+        : (isAuthenticated() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            ? getUserData().role
+            : 'customer');
+    }
+
+    // Role predicates
+    function isSuperadmin() {
+      return isAuthenticated() && (getUserRole() == 'superadmin' || getUserRole() == 'SUPER_ADMIN');
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (isSuperadmin() || getUserRole() == 'admin' || getUserRole() == 'ADMIN_MGR');
+    }
+
+    function isProductionManager() {
+      return isAuthenticated() && (isAdmin() || getUserRole() == 'production' || getUserRole() == 'PRODUCTION_MGR');
+    }
+
+    function isLogisticsManager() {
+      return isAuthenticated() && (isAdmin() || getUserRole() == 'logistics' || getUserRole() == 'DELIVERY_MGR');
+    }
+
+    function isWorker() {
+      return isAuthenticated() && (getUserRole() == 'worker' || getUserRole() == 'WORKER');
+    }
+
+    function isCustomerOrBuilder() {
+      return isAuthenticated() && (getUserRole() == 'customer' || getUserRole() == 'builder' || getUserRole() == 'CUSTOMER');
+    }
+
+    // Document ownership and assignment helpers
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAssignedWorker(assignedId) {
+      return isAuthenticated() && request.auth.uid == assignedId;
+    }
+
+    // Prevents non-superadmins from modifying administrative security properties
+    function isTamperingWithRole() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+        .hasAny(['role', 'isSuperadmin', 'permissions', 'organizationId', 'securityLevel']);
+    }
+
+    // ==================== COLLECTION SECURITY RULES ==================== //
+
+    // 1. USERS COLLECTION
+    match /users/{userId} {
+      // Superadmin can read/write all user records
+      allow read: if isSuperadmin() || isOwner(userId);
+      allow create: if isAuthenticated() && (isSuperadmin() || isOwner(userId));
+      // Normal users cannot promote themselves or tamper with their role/permissions
+      allow update: if isSuperadmin() || (isOwner(userId) && !isTamperingWithRole());
+      allow delete: if isSuperadmin();
+    }
+
+    // 2. ORDERS COLLECTION (Data Isolation: Customers read own orders, Logistics read assigned)
+    match /orders/{orderId} {
+      allow read: if isAdmin()
+        || (isCustomerOrBuilder() && resource.data.customerId == request.auth.uid)
+        || (isLogisticsManager() && resource.data.assignedDeliveryUserId == request.auth.uid)
+        || (isProductionManager() && resource.data.assignedProductionId == request.auth.uid);
+
+      allow create: if isAdmin() || (isAuthenticated() && request.resource.data.customerId == request.auth.uid);
+
+      allow update: if isSuperadmin()
+        || (isAdmin() && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['customerId', 'totalAmount']))
+        || (isLogisticsManager() && resource.data.assignedDeliveryUserId == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'deliveryNotes', 'updatedAt']))
+        || (isProductionManager() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'productionStatus', 'updatedAt']));
+
+      allow delete: if isSuperadmin();
+    }
+
+    // 3. PRODUCTION & KILN CHAMBERS (Restricted to Superadmin, Admin, Production)
+    match /production/{batchId} {
+      allow read: if isProductionManager();
+      allow write: if isProductionManager();
+    }
+
+    match /kiln_chambers/{chamberId} {
+      allow read: if isProductionManager();
+      allow write: if isProductionManager();
+    }
+
+    // 4. INVENTORY & RAW MATERIALS
+    match /inventory/{itemId} {
+      allow read: if isProductionManager();
+      allow write: if isProductionManager();
+    }
+
+    // 5. VEHICLES & TRANSPORT (Restricted to Superadmin, Admin, Logistics)
+    match /vehicles/{vehicleId} {
+      allow read: if isLogisticsManager();
+      allow write: if isLogisticsManager();
+    }
+
+    // 6. WORKERS & SCHEDULES (Restricted to Superadmin, Admin, and Worker assigned)
+    match /workers/{workerId} {
+      allow read: if isAdmin() || isAssignedWorker(resource.data.userId);
+      allow write: if isAdmin();
+    }
+
+    // 7. PAYMENTS & FINANCIAL LEDGER (Restricted to Superadmin & Admin, Customers view own)
+    match /payments/{paymentId} {
+      allow read: if isAdmin() || (isCustomerOrBuilder() && resource.data.customerId == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
+    // 8. AUDIT LOGS (Superadmin read-only / Write system security events)
+    match /audit_logs/{logId} {
+      allow read: if isSuperadmin();
+      allow create: if isAuthenticated();
+      allow update, delete: if false; // Audit logs are immutable once created
+    }
+
+    // 9. PUBLIC PRODUCTS & REVIEWS (Public read, Admin write)
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isAuthenticated();
+      allow update, delete: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+    }
+  }
+}
