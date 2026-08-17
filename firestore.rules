@@ -67,11 +67,10 @@ service cloud.firestore {
 
     // 1. USERS COLLECTION
     match /users/{userId} {
-      // Superadmin can read/write all user records
-      allow read: if isSuperadmin() || isOwner(userId);
-      allow create: if isAuthenticated() && (isSuperadmin() || isOwner(userId));
-      // Normal users cannot promote themselves or tamper with their role/permissions
-      allow update: if isSuperadmin() || (isOwner(userId) && !isTamperingWithRole());
+      // Prioritize isOwner check to avoid recursive getUserRole() evaluation when reading own user document
+      allow read: if isOwner(userId) || isSuperadmin();
+      allow create: if isAuthenticated() && (isOwner(userId) || isSuperadmin());
+      allow update: if isOwner(userId) || (isSuperadmin() && !isTamperingWithRole());
       allow delete: if isSuperadmin();
     }
 

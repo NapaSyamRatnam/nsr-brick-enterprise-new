@@ -2,36 +2,48 @@
  * 🧱 NSR BRICK ENTERPRISE - FIREBASE CONFIGURATION & FALLBACK STORE
  */
 
-// Fallback configuration if custom Firebase credentials are not yet initialized
+// Default Firebase Web SDK Configuration for Project: nsr-brick-enterprise
 const defaultFirebaseConfig = {
-  apiKey: "AIzaSyNSRBrickEnterpriseKeySample2026",
-  authDomain: "nsr-brick-enterprise.firebaseapp.com",
-  projectId: "nsr-brick-enterprise",
-  storageBucket: "nsr-brick-enterprise.appspot.com",
-  messagingSenderId: "987654321098",
-  appId: "1:987654321098:web:a1b2c3d4e5f6g7h8"
+  apiKey: "AIzaSyA-aGMNNEvCDlKidN_mc0vdJf6VFv8emps",
+  authDomain: "nsr-brick-enterprise-syam.firebaseapp.com",
+  projectId: "nsr-brick-enterprise-syam",
+  storageBucket: "nsr-brick-enterprise-syam.firebasestorage.app",
+  messagingSenderId: "1055750240500",
+  appId: "1:1055750240500:web:4dd39125d7ba9ac4aa86a1"
 };
+
+// Clean legacy localStorage overrides to ensure production project nsr-brick-enterprise-syam is strictly used
+try {
+  localStorage.removeItem('nsr_custom_firebase_config');
+} catch (e) {}
+
+let activeFirebaseConfig = defaultFirebaseConfig;
 
 // Global Firebase state & LocalStore Service
 window.NSR_CONFIG = {
   isLiveFirebase: false,
   firebaseApp: null,
   db: null,
-  auth: null
+  auth: null,
+  googleProvider: null,
+  config: activeFirebaseConfig
 };
 
 // Initialize Firebase if window.firebase SDK is available
 try {
   if (typeof firebase !== 'undefined' && firebase.initializeApp) {
-    window.NSR_CONFIG.firebaseApp = firebase.initializeApp(defaultFirebaseConfig);
+    window.NSR_CONFIG.firebaseApp = firebase.initializeApp(activeFirebaseConfig);
     if (firebase.firestore) window.NSR_CONFIG.db = firebase.firestore();
-    if (firebase.auth) window.NSR_CONFIG.auth = firebase.auth();
+    if (firebase.auth) {
+      window.NSR_CONFIG.auth = firebase.auth();
+      window.NSR_CONFIG.googleProvider = new firebase.auth.GoogleAuthProvider();
+    }
     if (firebase.analytics) window.NSR_CONFIG.analytics = firebase.analytics();
     window.NSR_CONFIG.isLiveFirebase = true;
-    console.log("🔥 Firebase SDK Initialized for Project: nsr-brick-enterprise");
+    console.log("🔥 Firebase SDK Initialized for Project:", activeFirebaseConfig.projectId);
   }
 } catch (err) {
-  console.info("ℹ️ Running in LocalStore Fallback Mode:", err.message);
+  console.warn("ℹ️ Firebase Initialization Note:", err.message);
 }
 
 // Local Storage Fallback Engine for instant offline/demo testing

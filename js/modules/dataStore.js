@@ -224,9 +224,8 @@ const SEED_DATA = {
   adminUser: {
     username: "syamratnam123@gmail.com",
     email: "syamratnam123@gmail.com",
-    password: "Syam@1417",
     name: "Syam Ratnam",
-    role: "SUPER_ADMIN"
+    role: "superadmin"
   }
 };
 

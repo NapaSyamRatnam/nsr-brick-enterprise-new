@@ -5,6 +5,58 @@
 class OrderModule {
   init() {
     this.renderOrdersTable();
+    this.renderCustomerOrdersTable();
+  }
+
+  renderCustomerOrdersTable() {
+    const container = document.getElementById('customerOrdersTable');
+    if (!container) return;
+
+    const orders = window.localStore.getItem('orders', []);
+    const currentUser = window.app?.currentUser;
+    const userEmail = currentUser?.email;
+
+    // Filter orders belonging to logged in customer, or show recent orders if user is viewing portal
+    let customerOrders = orders;
+    if (userEmail && window.authGuard?.normalizeRole(window.app?.currentRole) === 'customer') {
+      const filtered = orders.filter(o => o.customerEmail === userEmail || (o.customerName && userEmail.toLowerCase().includes(o.customerName.toLowerCase())));
+      if (filtered.length > 0) customerOrders = filtered;
+    }
+
+    if (customerOrders.length === 0) {
+      container.innerHTML = `
+        <tr>
+          <td colspan="7" style="text-align:center; color:#64748b; padding:2rem;">
+            📦 No active orders found. Click <strong>"➕ New Brick Order"</strong> above to place your order!
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    container.innerHTML = customerOrders.map(o => `
+      <tr>
+        <td><strong>${o.id}</strong></td>
+        <td>${o.productName || 'Premium Red Clay Brick'}</td>
+        <td>${(o.quantity || 10000).toLocaleString()} Pcs</td>
+        <td><strong>₹${(o.totalAmount || 81500).toLocaleString('en-IN')}</strong></td>
+        <td><span class="badge-status badge-${(o.paymentStatus || 'pending').toLowerCase()}">${o.paymentStatus || 'Partial'}</span></td>
+        <td>
+          <span class="badge-status badge-${(o.status || 'Pending').toLowerCase()}">
+            ${o.status === 'Pending' ? '⏳ Order Received' :
+              o.status === 'Production' ? '🏭 In Production' :
+              o.status === 'Firing' ? '🔥 Kiln Firing' :
+              o.status === 'Dispatched' ? '🚛 Fleet Dispatched' :
+              o.status === 'Delivered' ? '✅ Delivered' : o.status}
+          </span>
+        </td>
+        <td>
+          <button class="btn btn-secondary btn-sm" onclick="paymentsModule.openInvoiceModal('${o.id}')">
+            🧾 Invoice
+          </button>
+        </td>
+      </tr>
+    `).join('');
   }
 
   renderOrdersTable(filterStatus = 'ALL') {
@@ -81,15 +133,18 @@ class OrderModule {
       window.notifService.addNotification(`Order Update: ${orderId}`, `Status changed to ${newStatus}`);
 
       this.renderOrdersTable();
+      this.renderCustomerOrdersTable();
       document.getElementById('orderStatusModal').classList.remove('show');
     }
   }
 
   createNewOrderFromCustomer(data) {
     const orders = window.localStore.getItem('orders', []);
+    const currentUser = window.app?.currentUser;
     const newOrder = {
       id: `ORD-2026-00${orders.length + 1}`,
       customerName: data.name,
+      customerEmail: currentUser?.email || data.email || '',
       customerPhone: data.phone,
       productName: data.productName,
       productId: data.productId,
@@ -127,6 +182,7 @@ class OrderModule {
     window.notifService.addNotification(`New Order ${newOrder.id}`, `${newOrder.customerName} ordered ${newOrder.quantity} bricks`);
     
     this.renderOrdersTable();
+    this.renderCustomerOrdersTable();
     return newOrder;
   }
 }
